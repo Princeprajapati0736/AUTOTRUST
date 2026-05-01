@@ -1,0 +1,162 @@
+.garage-page { min-height: 100vh; padding-top: 70px; }
+.garage-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr 300px;
+  gap: 0;
+  height: calc(100vh - 70px);
+}
+
+/* Panels */
+.garage-left, .garage-right {
+  background: rgba(17,17,17,0.95);
+  border-right: 1px solid var(--border-color);
+  padding: 24px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.garage-right { border-right: none; border-left: 1px solid var(--border-color); }
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 4px;
+}
+.mod-count { font-size: 0.75rem; color: var(--text-muted); }
+
+.stats-list { display: flex; flex-direction: column; gap: 12px; }
+.gauge-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border-color);
+  margin-top: 8px;
+}
+.gauge-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.gauge-label { font-family: var(--font-heading); font-size: 0.6rem; letter-spacing: 0.1em; color: var(--text-muted); text-transform: uppercase; }
+
+/* Center */
+.garage-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  position: relative;
+  background:
+    radial-gradient(ellipse at center, rgba(255,107,0,0.04) 0%, transparent 70%),
+    repeating-linear-gradient(45deg, transparent, transparent 3px, rgba(255,255,255,0.008) 3px, rgba(255,255,255,0.008) 4px);
+  gap: 28px;
+}
+
+.garage-car-selector {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.car-tab {
+  padding: 7px 16px;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.car-tab:hover { color: var(--text-primary); border-color: rgba(255,107,0,0.4); }
+.car-tab.active { background: var(--accent-orange-dim); color: var(--accent-orange); border-color: var(--accent-orange); }
+
+.garage-car-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  width: 100%;
+}
+.car-score-ring { position: absolute; top: -10px; right: 20px; }
+.garage-car-svg { width: 100%; max-width: 540px; }
+.car-info { text-align: center; }
+.car-name { font-size: 1.6rem; margin-bottom: 8px; }
+.car-hp {
+  font-family: var(--font-heading);
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: var(--accent-orange);
+  text-shadow: 0 0 20px rgba(255,107,0,0.4);
+  line-height: 1;
+}
+.car-hp span { font-size: 1rem; color: var(--text-secondary); }
+
+.quick-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.quick-btn {
+  padding: 12px 22px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+.quick-btn--orange { background: var(--accent-orange-dim); color: var(--accent-orange); border-color: var(--border-orange); }
+.quick-btn--orange:hover { background: var(--accent-orange); color: #000; box-shadow: var(--shadow-orange); }
+.quick-btn--cyan { background: var(--accent-cyan-dim); color: var(--accent-cyan); border-color: var(--border-cyan); }
+.quick-btn--cyan:hover { background: var(--accent-cyan); color: #000; box-shadow: var(--shadow-cyan); }
+.quick-btn--ghost { background: transparent; color: var(--text-secondary); border-color: var(--border-color); }
+.quick-btn--ghost:hover { color: var(--text-primary); border-color: var(--accent-orange); }
+
+/* Mods */
+.mods-list { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.mod-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+.mod-item.installed { border-left: 2px solid var(--accent-orange); }
+.mod-item.planned { border-left: 2px solid var(--text-muted); opacity: 0.6; }
+.mod-item:hover { background: rgba(255,107,0,0.04); }
+.mod-info { display: flex; flex-direction: column; gap: 2px; }
+.mod-name { font-size: 0.85rem; font-weight: 600; }
+.mod-cat { font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.06em; }
+.mod-meta { display: flex; align-items: center; gap: 8px; }
+.mod-hp { font-family: var(--font-heading); font-size: 0.75rem; color: #00ff88; }
+.mod-status.installed { color: var(--accent-orange); font-size: 0.7rem; }
+.mod-status.planned { color: var(--text-muted); font-size: 0.7rem; }
+
+.total-investment {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px;
+  background: var(--accent-orange-dim);
+  border: 1px solid var(--border-orange);
+  border-radius: var(--radius-md);
+  margin-top: auto;
+}
+.invest-label { font-family: var(--font-heading); font-size: 0.7rem; letter-spacing: 0.08em; color: var(--text-secondary); text-transform: uppercase; }
+.invest-value { font-family: var(--font-heading); font-size: 1.1rem; color: var(--accent-orange); font-weight: 900; }
+
+@media (max-width: 1200px) {
+  .garage-layout { grid-template-columns: 260px 1fr 260px; }
+}
+@media (max-width: 900px) {
+  .garage-layout { grid-template-columns: 1fr; grid-template-rows: auto; height: auto; }
+  .garage-left, .garage-right { border: none; border-bottom: 1px solid var(--border-color); }
+  .car-score-ring { position: static; }
+}

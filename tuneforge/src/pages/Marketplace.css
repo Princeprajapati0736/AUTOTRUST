@@ -1,0 +1,142 @@
+.marketplace-page { background: var(--bg-primary); padding-bottom: 80px; }
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 12px 20px;
+  margin-top: 30px;
+  max-width: 600px;
+  transition: border-color var(--transition-fast);
+}
+
+.search-bar:focus-within {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 15px rgba(0,212,255,0.15);
+}
+
+.search-icon {
+  margin-right: 12px;
+  font-size: 1.2rem;
+  opacity: 0.7;
+}
+
+.search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.tuners-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.tuner-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform var(--transition-normal), border-color var(--transition-normal);
+}
+
+.tuner-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0,212,255,0.4);
+}
+
+.tuner-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.tuner-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent-cyan);
+}
+
+.tuner-title-area {
+  flex: 1;
+}
+
+.tuner-name {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.tuner-specialty {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.tuner-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.tuner-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tuner-icon {
+  font-size: 1rem;
+}
+
+.tuner-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.tuner-tag {
+  font-size: 0.75rem;
+  background: rgba(0,212,255,0.1);
+  color: var(--accent-cyan);
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(0,212,255,0.2);
+}
+
+.book-btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.no-results {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+  .tuners-grid {
+    grid-template-columns: 1fr;
+  }
+}
