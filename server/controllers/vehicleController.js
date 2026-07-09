@@ -1,8 +1,32 @@
 const Vehicle = require('../models/Vehicle');
 const User = require('../models/User');
+const SavedConfig = require('../models/SavedConfig');
 const priceEstimator = require('../utils/priceEstimator');
 const { sendNotification } = require('../utils/sendNotification');
 const { cloudinary } = require('../config/cloudinary');
+
+/**
+ * @desc    Save a vehicle configuration
+ * @route   POST /api/vehicles/save-config
+ * @access  Private
+ */
+const saveConfiguration = async (req, res, next) => {
+  try {
+    const { name, config } = req.body;
+    
+    const savedConfig = await SavedConfig.create({
+      user: req.user.id,
+      name: name || 'My Dream Configuration',
+      config
+    });
+
+    console.log(`[AutoTrust] Configuration saved for ${req.user.name}: ${name}`);
+
+    res.status(201).json({ success: true, data: savedConfig });
+  } catch (error) {
+    next(error);
+  }
+};
 
 /**
  * @desc    Create a new vehicle listing
@@ -379,5 +403,6 @@ const estimatePrice = async (req, res, next) => {
 module.exports = {
   createVehicle, getAllVehicles, getNearbyVehicles,
   getVehicleById, getMyListings, updateVehicle,
-  deleteVehicle, toggleWishlist, bookTestDrive, estimatePrice
+  deleteVehicle, toggleWishlist, bookTestDrive, estimatePrice,
+  saveConfiguration
 };

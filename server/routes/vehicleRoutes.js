@@ -3,7 +3,8 @@ const router = express.Router();
 const {
   createVehicle, getAllVehicles, getNearbyVehicles,
   getVehicleById, getMyListings, updateVehicle,
-  deleteVehicle, toggleWishlist, bookTestDrive, estimatePrice
+  deleteVehicle, toggleWishlist, bookTestDrive, estimatePrice,
+  saveConfiguration
 } = require('../controllers/vehicleController');
 const { protect } = require('../middleware/authMiddleware');
 const { authorize } = require('../middleware/roleMiddleware');
@@ -13,6 +14,7 @@ const { upload } = require('../config/cloudinary');
  * Vehicle routes for CRUD, search, filters, wishlist, test drives
  */
 router.post('/', protect, authorize('seller'), upload.array('images', 10), createVehicle);
+router.post('/save-config', protect, saveConfiguration);
 router.get('/', getAllVehicles);
 router.get('/nearby', getNearbyVehicles);
 router.get('/my-listings', protect, authorize('seller'), getMyListings);

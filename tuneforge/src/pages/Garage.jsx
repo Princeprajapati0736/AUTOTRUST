@@ -1,5 +1,8 @@
-import { useState } from 'react'
+import { useState, Suspense } from 'react'
 import { useSelector } from 'react-redux'
+import { Canvas } from '@react-three/fiber'
+import { Environment, OrbitControls, ContactShadows, useProgress, Html } from '@react-three/drei'
+import CarModel from '../components/3d/CarModel'
 import StatCard from '../components/StatCard'
 import BoostGauge from '../components/BoostGauge'
 import { Link } from 'react-router-dom'
@@ -13,6 +16,23 @@ const mods = [
   { name: 'Brembo Brake Kit', category: 'Brakes', status: 'planned', hp: null, price: '₹1,20,000' },
   { name: 'Racing Intercooler', category: 'Engine', status: 'planned', hp: '+22', price: '₹55,000' },
 ]
+
+function Loader() {
+  const { progress } = useProgress()
+  return (
+    <Html center>
+      <div style={{
+        fontFamily: 'Orbitron, sans-serif',
+        color: '#FF6B00',
+        fontSize: '14px',
+        textShadow: '0 0 10px rgba(255,107,0,0.6)',
+        whiteSpace: 'nowrap'
+      }}>
+        {progress.toFixed(0)}% loading...
+      </div>
+    </Html>
+  )
+}
 
 export default function Garage() {
   const cars = useSelector((state) => state.garage?.savedCars || [])
@@ -72,8 +92,64 @@ export default function Garage() {
               </svg>
             </div>
 
-            <div className="garage-car-svg animate-float">
-              <GarageCar />
+            {/* 3D Car Model Viewer */}
+            <div className="garage-3d-viewer">
+              <Canvas
+                shadows
+                camera={{ position: [4, 2, 4], fov: 40 }}
+                style={{ background: 'transparent' }}
+                gl={{ alpha: true, antialias: true }}
+              >
+                <color attach="background" args={['#0a0a0a']} />
+                <fog attach="fog" args={['#0a0a0a', 8, 20]} />
+
+                {/* Lighting */}
+                <ambientLight intensity={0.3} />
+                <spotLight
+                  position={[8, 8, 5]}
+                  angle={0.2}
+                  penumbra={1}
+                  intensity={1.5}
+                  castShadow
+                  shadow-mapSize-width={2048}
+                  shadow-mapSize-height={2048}
+                />
+                <spotLight
+                  position={[-5, 5, -5]}
+                  angle={0.3}
+                  penumbra={1}
+                  intensity={0.6}
+                  color="#00D4FF"
+                />
+                <pointLight position={[0, 3, 0]} intensity={0.4} color="#FF6B00" />
+
+                <Suspense fallback={<Loader />}>
+                  <CarModel />
+                  <Environment preset="studio" />
+                  <ContactShadows
+                    resolution={1024}
+                    scale={12}
+                    blur={2.5}
+                    opacity={0.6}
+                    far={10}
+                    color="#000000"
+                    position={[0, -0.3, 0]}
+                  />
+                </Suspense>
+
+                <OrbitControls
+                  enablePan={false}
+                  autoRotate
+                  autoRotateSpeed={1.2}
+                  minPolarAngle={Math.PI / 4}
+                  maxPolarAngle={Math.PI / 2.2}
+                  minDistance={3.5}
+                  maxDistance={8}
+                />
+              </Canvas>
+
+              {/* Subtle border glow */}
+              <div className="viewer-glow-border" />
             </div>
 
             <div className="car-info">
@@ -119,36 +195,5 @@ export default function Garage() {
         </aside>
       </div>
     </div>
-  )
-}
-
-function GarageCar() {
-  return (
-    <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', maxWidth: '500px' }}>
-      <defs>
-        <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#1a1a2e" />
-          <stop offset="50%" stopColor="#16213e" />
-          <stop offset="100%" stopColor="#0f3460" />
-        </linearGradient>
-        <filter id="carGlow">
-          <feGaussianBlur stdDeviation="3" result="b" />
-          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
-      </defs>
-      <path d="M60 170 L60 148 Q65 128 100 118 L195 90 Q255 70 340 68 Q420 66 480 76 L570 95 Q620 112 645 138 L660 158 L660 170 Z"
-        fill="url(#bodyGrad)" stroke="#FF6B00" strokeWidth="1.5" filter="url(#carGlow)" />
-      <path d="M215 118 Q258 80 340 64 L415 62 L390 112 Z" fill="rgba(0,212,255,0.12)" stroke="#00D4FF" strokeWidth="0.8" />
-      <path d="M393 112 L418 62 L483 68 L505 90 L472 112 Z" fill="rgba(0,212,255,0.12)" stroke="#00D4FF" strokeWidth="0.8" />
-      <circle cx="175" cy="170" r="34" fill="#111" stroke="#FF6B00" strokeWidth="1.8" filter="url(#carGlow)" />
-      <circle cx="175" cy="170" r="22" fill="none" stroke="rgba(255,107,0,0.4)" strokeWidth="1" />
-      <circle cx="175" cy="170" r="8" fill="rgba(255,107,0,0.4)" />
-      <circle cx="570" cy="170" r="34" fill="#111" stroke="#FF6B00" strokeWidth="1.8" filter="url(#carGlow)" />
-      <circle cx="570" cy="170" r="22" fill="none" stroke="rgba(255,107,0,0.4)" strokeWidth="1" />
-      <circle cx="570" cy="170" r="8" fill="rgba(255,107,0,0.4)" />
-      <ellipse cx="654" cy="143" rx="10" ry="7" fill="#FF6B00" opacity="0.95" filter="url(#carGlow)" />
-      <ellipse cx="60" cy="143" rx="8" ry="5" fill="#00D4FF" opacity="0.8" filter="url(#carGlow)" />
-      <path d="M 62 170 Q 340 185 660 170" stroke="rgba(255,107,0,0.15)" strokeWidth="1" fill="none" />
-    </svg>
   )
 }

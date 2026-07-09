@@ -1,16 +1,42 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
+import { toast } from 'react-hot-toast';
+import configuratorService from '../../services/configuratorService';
 
 export default function SummaryPanel() {
+  const [isSaving, setIsSaving] = useState(false);
   const { 
     selectedColor, 
     selectedWheel, 
+    selectedCaliper,
     selectedInterior, 
     selectedAccessories,
     basePrice,
     totalPrice 
   } = useSelector((state) => state.configurator);
+
+  const handleSaveBuild = async () => {
+    try {
+      setIsSaving(true);
+      const configData = {
+        selectedColor,
+        selectedWheel,
+        selectedCaliper,
+        selectedInterior,
+        selectedAccessories,
+        totalPrice
+      };
+      
+      await configuratorService.saveConfiguration('AutoTrust Dream Build', configData);
+      toast.success('Configuration saved to your Garage!');
+    } catch (error) {
+      console.error('Save failed:', error);
+      toast.error('Failed to save configuration. Please try again.');
+    } finally {
+      setIsSaving(false);
+    }
+  };
 
   return (
     <div className="animate-fade-in flex flex-col h-full">
@@ -33,21 +59,29 @@ export default function SummaryPanel() {
           <div className="flex justify-between items-center text-sm">
             <div className="flex items-center gap-3">
               <div className="w-4 h-4 rounded-full border border-gray-600" style={{ backgroundColor: selectedColor.hex }} />
-              <span className="text-gray-400">{selectedColor.name}</span>
+              <span className="text-gray-400">Exterior: {selectedColor.name}</span>
             </div>
             <span className="text-gray-500">{selectedColor.price === 0 ? 'Included' : `+$${selectedColor.price.toLocaleString()}`}</span>
           </div>
 
           <div className="flex justify-between items-center text-sm">
             <div className="flex items-center gap-3">
-              <span className="text-gray-400">{selectedWheel.name}</span>
+              <span className="text-gray-400">Wheels: {selectedWheel.name}</span>
             </div>
             <span className="text-gray-500">{selectedWheel.price === 0 ? 'Included' : `+$${selectedWheel.price.toLocaleString()}`}</span>
           </div>
 
           <div className="flex justify-between items-center text-sm">
             <div className="flex items-center gap-3">
-              <span className="text-gray-400">{selectedInterior.name}</span>
+              <div className="w-4 h-4 rounded-full border border-gray-600" style={{ backgroundColor: selectedCaliper.hex }} />
+              <span className="text-gray-400">Calipers: {selectedCaliper.name}</span>
+            </div>
+            <span className="text-gray-500">{selectedCaliper.price === 0 ? 'Included' : `+$${selectedCaliper.price.toLocaleString()}`}</span>
+          </div>
+
+          <div className="flex justify-between items-center text-sm">
+            <div className="flex items-center gap-3">
+              <span className="text-gray-400">Interior: {selectedInterior.name}</span>
             </div>
             <span className="text-gray-500">{selectedInterior.price === 0 ? 'Included' : `+$${selectedInterior.price.toLocaleString()}`}</span>
           </div>
@@ -75,8 +109,15 @@ export default function SummaryPanel() {
         </div>
         
         <div className="flex gap-4">
-          <button className="flex-1 py-3 px-4 bg-gray-800 hover:bg-gray-700 text-white rounded-xl font-semibold transition-colors duration-300">
-            Save Build
+          <button 
+            onClick={handleSaveBuild}
+            disabled={isSaving}
+            className={`flex-1 py-3 px-4 bg-gray-800 hover:bg-gray-700 text-white rounded-xl font-semibold transition-all duration-300 flex items-center justify-center gap-2 ${isSaving ? 'opacity-50 cursor-not-allowed' : ''}`}
+          >
+            {isSaving ? (
+              <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+            ) : null}
+            {isSaving ? 'Saving...' : 'Save Build'}
           </button>
           <button className="flex-1 py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold shadow-lg shadow-blue-600/30 transition-all duration-300">
             Proceed to Cart

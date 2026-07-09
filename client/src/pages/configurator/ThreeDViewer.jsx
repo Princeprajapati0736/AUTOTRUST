@@ -14,24 +14,55 @@ function Loader() {
 }
 
 // A sleek placeholder until a real model is loaded
-function SleekPlaceholder({ color }) {
+function SleekPlaceholder({ color, caliperColor }) {
   const meshRef = useRef();
   
   return (
-    <mesh ref={meshRef} position={[0, 0.5, 0]}>
-      <boxGeometry args={[4, 1, 1.8]} />
-      <meshPhysicalMaterial 
-        color={color || '#222222'} 
-        metalness={0.8} 
-        roughness={0.2} 
-        clearcoat={1} 
-        clearcoatRoughness={0.1}
-      />
-    </mesh>
+    <group position={[0, 0.5, 0]}>
+      {/* Car Body */}
+      <mesh ref={meshRef}>
+        <boxGeometry args={[4, 0.8, 1.8]} />
+        <meshPhysicalMaterial 
+          color={color || '#222222'} 
+          metalness={0.9} 
+          roughness={0.1} 
+          clearcoat={1} 
+          clearcoatRoughness={0.05}
+          reflectivity={1}
+        />
+      </mesh>
+
+      {/* Cabin / Windshield */}
+      <mesh position={[0.2, 0.6, 0]}>
+        <boxGeometry args={[1.5, 0.5, 1.6]} />
+        <meshPhysicalMaterial color="#050505" metalness={1} roughness={0.05} transmission={0.5} thickness={0.1} />
+      </mesh>
+
+      {/* Wheels & Calipers */}
+      {[
+        [1.2, -0.4, 0.9],   // Front Right
+        [1.2, -0.4, -0.9],  // Front Left
+        [-1.2, -0.4, 0.9],  // Rear Right
+        [-1.2, -0.4, -0.9]  // Rear Left
+      ].map((pos, i) => (
+        <group key={i} position={pos}>
+          {/* Wheel */}
+          <mesh rotation={[Math.PI / 2, 0, 0]}>
+            <cylinderGeometry args={[0.4, 0.4, 0.25, 32]} />
+            <meshStandardMaterial color="#1a1a1a" metalness={0.8} roughness={0.4} />
+          </mesh>
+          {/* Caliper */}
+          <mesh position={[0, 0.25, 0.1]}>
+            <boxGeometry args={[0.1, 0.2, 0.05]} />
+            <meshStandardMaterial color={caliperColor || '#ff0000'} emissive={caliperColor} emissiveIntensity={0.2} />
+          </mesh>
+        </group>
+      ))}
+    </group>
   );
 }
 
-export default function ThreeDViewer({ selectedColor, scenario = 'day' }) {
+export default function ThreeDViewer({ selectedColor, selectedWheel, selectedCaliper, scenario = 'day' }) {
   const controlsRef = useRef();
 
   return (
@@ -56,7 +87,7 @@ export default function ThreeDViewer({ selectedColor, scenario = 'day' }) {
         )}
 
         <Suspense fallback={<Loader />}>
-          <SleekPlaceholder color={selectedColor?.hex} />
+          <SleekPlaceholder color={selectedColor?.hex} caliperColor={selectedCaliper?.hex} />
           <ContactShadows resolution={1024} scale={20} blur={2} opacity={scenario === 'day' ? 0.4 : 0.8} far={10} color="#000000" />
         </Suspense>
 

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import ConfiguratorLayout from './ConfiguratorLayout';
 import ColorSelector from './ColorSelector';
 import WheelSelector from './WheelSelector';
+import CaliperSelector from './CaliperSelector';
 import InteriorSelector from './InteriorSelector';
 import AccessorySelector from './AccessorySelector';
 import SummaryPanel from './SummaryPanel';
@@ -34,7 +35,7 @@ export default function VehicleConfiguratorPage() {
             <div className="flex-1 overflow-y-auto pr-2 custom-scrollbar">
               {subTab === 'PAINT' && <ColorSelector />}
               {subTab === 'WHEELS' && <WheelSelector />}
-              {subTab === 'CALIPERS' && <div className="text-gray-400 text-sm p-4">Caliper options coming soon.</div>}
+              {subTab === 'CALIPERS' && <CaliperSelector />}
             </div>
           </div>
         );

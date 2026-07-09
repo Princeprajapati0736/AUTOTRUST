@@ -34,5 +34,17 @@ export const WALLPAPERS = [
   {
     title: 'Range Rover Autobiography',
     url: 'https://images.unsplash.com/photo-1606148632399-52814838612f?auto=format&fit=crop&w=1920&q=80'
+  },
+  {
+    title: 'Futuristic Cyber Supercar',
+    url: '/assets/wallpapers/futuristic_neon.png'
+  },
+  {
+    title: '1969 Classic Muscle Sunset',
+    url: '/assets/wallpapers/classic_sunset.png'
+  },
+  {
+    title: 'Luxury SUV Arctic Explorer',
+    url: '/assets/wallpapers/luxury_snow.png'
   }
 ];

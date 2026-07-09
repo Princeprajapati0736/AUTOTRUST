@@ -6,7 +6,7 @@ import App from './App';
 import { AuthProvider } from './context/AuthContext';
 import { SocketProvider } from './context/SocketContext';
 import { Provider } from 'react-redux';
-import { store } from './store';
+import { store } from './store'; 
 import './index.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
